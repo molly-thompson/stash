@@ -90,7 +90,7 @@ def test_dashboard_redirects_anonymous_visitors(client: Client) -> None:
     response = client.get(reverse("accounts:dashboard"))
 
     assert response.status_code == 302
-    assert response.url.startswith(f"{reverse('account_login')}?")
+    assert response["Location"].startswith(f"{reverse('account_login')}?")
 
 
 @pytest.mark.django_db
@@ -109,7 +109,7 @@ def test_dashboard_renders_for_authenticated_user(client: Client) -> None:
     assert "accounts/dashboard.html" in [
         template.name for template in response.templates
     ]
-    assert b"Your stash is ready" in response.content
+    assert b"Your stash is empty" in response.content
     assert b"My stash" in response.content
     assert b"Log out" in response.content
     assert b"Log in" not in response.content
