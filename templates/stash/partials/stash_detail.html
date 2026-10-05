@@ -1,0 +1,51 @@
+<div aria-labelledby="item-title">
+    <a
+        class="btn btn-sm btn-outline-secondary mb-4"
+        data-hx-get="{% url 'stash:list' %}"
+        data-hx-swap="outerHTML"
+        data-hx-target="#my_stash"
+        href="{% url 'accounts:dashboard' %}"
+    >Back to your stash</a>
+    <article class="border rounded-3 bg-body-secondary p-3 p-md-4">
+        <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+            <h1 id="item-title" class="h3 mb-0">{{ detail_item.title }}</h1>
+            <div class="d-flex gap-2">
+                <button
+                    class="btn btn-sm btn-outline-secondary"
+                    data-bs-target="#stash-modal"
+                    data-bs-toggle="modal"
+                    data-hx-get="{% url 'stash:item_update' detail_item.pk %}"
+                    data-hx-swap="innerHTML"
+                    data-hx-target="#stash-modal-content"
+                    type="button"
+                >Edit</button>
+                <button
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-target="#stash-modal"
+                    data-bs-toggle="modal"
+                    data-hx-get="{% url 'stash:item_delete' detail_item.pk %}"
+                    data-hx-swap="innerHTML"
+                    data-hx-target="#stash-modal-content"
+                    type="button"
+                >Delete</button>
+            </div>
+        </div>
+        <pre class="mb-0 text-break"><code>{{ detail_item.content }}</code></pre>
+        {% if detail_item.categories.all %}
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mt-4 mb-0">
+                {% for category in detail_item.categories.all %}
+                    <li>
+                        <a
+                            class="badge text-bg-dark text-decoration-none"
+                            data-hx-get="{% url 'stash:list' %}?category={{ category.filter_value|urlencode }}"
+                            data-hx-swap="outerHTML"
+                            data-hx-target="#my_stash"
+                            href="{% url 'accounts:dashboard' %}?category={{ category.filter_value|urlencode }}"
+                        >{{ category.name }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <p class="small text-body-secondary mt-4 mb-0">Updated {{ detail_item.updated_at|date:"j M Y, H:i" }}</p>
+    </article>
+</div>

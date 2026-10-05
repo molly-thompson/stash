@@ -1,0 +1,86 @@
+<section aria-label="Your saved items">
+    <div
+        id="stash-controls"
+        class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4"
+    >
+        <form
+            class="row g-2 flex-grow-1"
+            action="{% url 'accounts:dashboard' %}"
+            data-hx-get="{% url 'stash:list' %}"
+            data-hx-swap="outerHTML"
+            data-hx-target="#stash-items"
+            data-hx-trigger="input changed delay:300ms, change"
+            method="get"
+        >
+            <div class="col-md-7">
+                <label class="form-label visually-hidden" for="id_q">Search your stash</label>
+                {{ search_form.q }}
+            </div>
+            <div class="col-md-5">
+                <label class="form-label visually-hidden" for="id_category">Filter by category</label>
+                {{ search_form.category }}
+            </div>
+        </form>
+        <div class="d-flex flex-wrap gap-2">
+            <button
+                class="btn btn-outline-secondary"
+                data-bs-target="#stash-modal"
+                data-bs-toggle="modal"
+                data-hx-get="{% url 'stash:category_create' %}"
+                data-hx-swap="innerHTML"
+                data-hx-target="#stash-modal-content"
+                type="button"
+            >New category</button>
+            <button
+                class="btn btn-primary"
+                data-bs-target="#stash-modal"
+                data-bs-toggle="modal"
+                data-hx-get="{% url 'stash:item_create' %}"
+                data-hx-swap="innerHTML"
+                data-hx-target="#stash-modal-content"
+                type="button"
+            >Add item</button>
+        </div>
+    </div>
+
+    {% if categories %}
+        <ul
+            class="list-unstyled d-flex flex-wrap gap-2 mb-4"
+            aria-label="Manage categories"
+        >
+            {% for category in categories %}
+                <li class="d-flex align-items-center gap-1 border rounded-pill px-2 py-1">
+                    <a
+                        class="link-body-emphasis text-decoration-none small"
+                        data-hx-get="{% url 'stash:list' %}?category={{ category.filter_value|urlencode }}"
+                        data-hx-swap="outerHTML"
+                        data-hx-target="#my_stash"
+                        href="{% url 'accounts:dashboard' %}?category={{ category.filter_value|urlencode }}"
+                    >{{ category.name }}</a>
+                    <button
+                        class="btn btn-sm btn-link text-body-secondary p-0"
+                        aria-label="Edit {{ category.name }}"
+                        data-bs-target="#stash-modal"
+                        data-bs-toggle="modal"
+                        data-hx-get="{% url 'stash:category_update' category.pk %}"
+                        data-hx-swap="innerHTML"
+                        data-hx-target="#stash-modal-content"
+                        type="button"
+                    ><span aria-hidden="true">✎</span></button>
+                    <button
+                        class="btn btn-sm btn-link text-danger p-0"
+                        aria-label="Delete {{ category.name }}"
+                        data-bs-target="#stash-modal"
+                        data-bs-toggle="modal"
+                        data-hx-get="{% url 'stash:category_delete' category.pk %}"
+                        data-hx-swap="innerHTML"
+                        data-hx-target="#stash-modal-content"
+                        type="button"
+                    ><span aria-hidden="true">×</span></button>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% include "stash/partials/stash_items.html" %}
+</section>

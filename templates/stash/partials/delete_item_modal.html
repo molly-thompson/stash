@@ -1,0 +1,32 @@
+<div class="modal-header">
+    <h2 id="stash-modal-title" class="modal-title fs-5">Delete item?</h2>
+    <button
+        class="btn-close"
+        aria-label="Close"
+        data-bs-dismiss="modal"
+        type="button"
+    ></button>
+</div>
+<form
+    action="{% url 'stash:item_delete' item.pk %}"
+    data-hx-post="{% url 'stash:item_delete' item.pk %}"
+    data-hx-swap="innerHTML"
+    data-hx-target="#stash-modal-content"
+    method="post"
+>
+    {% csrf_token %}
+    <div class="modal-body">
+        <p>Delete <strong>{{ item.title }}</strong> from your stash? This cannot be undone.</p>
+        {% for error in form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div class="modal-footer">
+        <button
+            class="btn btn-outline-secondary"
+            data-bs-dismiss="modal"
+            type="button"
+        >Cancel</button>
+        <button class="btn btn-danger" type="submit">Delete item</button>
+    </div>
+</form>

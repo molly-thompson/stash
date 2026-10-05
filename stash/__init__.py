@@ -1,0 +1,1 @@
+"""Stash domain app."""
