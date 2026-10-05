@@ -8,23 +8,33 @@
         class="container py-5"
         aria-labelledby="dashboard-title"
     >
-        <div id="my_stash">
-            <header class="mb-4">
-                <p class="text-primary fw-semibold mb-2">YOUR WORKBENCH</p>
-                <h1 id="dashboard-title" class="h2 mb-2">Your stash</h1>
-                <p
-                    class="text-body-secondary mb-0"
-                >The commands, snippets and bits of know-how you want to find again.</p>
-            </header>
-            {% block stash_content %}
-                <div
-                    id="stash-items"
-                    class="border rounded-3 bg-body-secondary p-4 p-md-5 text-center"
-                >
-                    <h2 class="h4">Your stash is ready</h2>
-                    <p class="text-body-secondary mb-0">Your saved reference items will show up here.</p>
-                </div>
-            {% endblock stash_content %}
-        </div>
+        <header class="mb-4">
+            <p class="text-primary fw-semibold mb-2">YOUR WORKBENCH</p>
+            <h1 id="dashboard-title" class="h2 mb-2">Your stash</h1>
+            <p class="text-body-secondary mb-0">The commands, snippets and bits of know-how you want to find again.</p>
+        </header>
+        {% include "stash/partials/stash_area.html" %}
     </section>
+
+    <div
+        id="stash-modal"
+        class="modal fade"
+        aria-hidden="true"
+        aria-labelledby="stash-modal-title"
+        tabindex="-1"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div id="stash-modal-content" class="modal-content"></div>
+        </div>
+    </div>
 {% endblock content %}
+
+{% block extra_body %}
+    {{ block.super }}
+    <script>
+        document.body.addEventListener("stashModalClose", () => {
+            const modal = document.getElementById("stash-modal");
+            bootstrap.Modal.getInstance(modal)?.hide();
+        });
+    </script>
+{% endblock extra_body %}
