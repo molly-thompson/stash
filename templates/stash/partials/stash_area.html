@@ -1,0 +1,8 @@
+<div id="my_stash">
+    {% if detail_item %}
+        {% include "stash/partials/stash_detail.html" %}
+
+    {% else %}
+        {% include "stash/partials/stash_collection.html" %}
+    {% endif %}
+</div>
