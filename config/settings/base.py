@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     # Local
     "accounts.apps.AccountsConfig",
     "core.apps.CoreConfig",
+    "stash.apps.StashConfig",
 ]
 
 MIDDLEWARE = [
@@ -56,7 +57,6 @@ AUTHENTICATION_BACKENDS = [
 
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_EMAIL_VERIFICATION = "none"
-ACCOUNT_USERNAME_REQUIRED = False
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 LOGIN_URL = "/auth/login/"
 LOGIN_REDIRECT_URL = "/account/"

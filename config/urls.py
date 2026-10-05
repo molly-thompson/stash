@@ -8,6 +8,7 @@ urlpatterns = [
     path("auth/", include("allauth.urls")),
     path("", include("core.urls")),
     path("account/", include("accounts.urls")),
+    path("account/stash/", include("stash.urls")),
 ]
 
 handler400 = "config.error_handlers.handler400"
