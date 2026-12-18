@@ -37,4 +37,17 @@ CSRF_COOKIE_SECURE = True
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS: dict[str, dict[str, str]] = {}
+MAILERS: dict[str, dict[str, str]] = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "use_tls": True,
+            "username": os.environ.get("GMAIL_USER"),
+            "password": os.environ.get("GMAIL_APP_PASSWORD"),
+        },
+    }
+}
+
+DEFAULT_FROM_EMAIL = os.environ.get("GMAIL_USER")
