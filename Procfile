@@ -1,2 +1,2 @@
 release: python manage.py migrate --noinput
-web: gunicorn main.wsgi
+web: gunicorn config.wsgi
